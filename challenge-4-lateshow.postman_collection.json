@@ -1,0 +1,105 @@
+{
+	"info": {
+		"name": "Late Show API",
+		"description": "API endpoints for managing episodes, guests, and appearances",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Episodes",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/episodes",
+					"host": ["{{base_url}}"],
+					"path": ["episodes"]
+				}
+			}
+		},
+		{
+			"name": "Get Episode by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/episodes/1",
+					"host": ["{{base_url}}"],
+					"path": ["episodes", "1"]
+				}
+			}
+		},
+		{
+			"name": "Get Episode Not Found",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/episodes/999",
+					"host": ["{{base_url}}"],
+					"path": ["episodes", "999"]
+				}
+			}
+		},
+		{
+			"name": "Get All Guests",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/guests",
+					"host": ["{{base_url}}"],
+					"path": ["guests"]
+				}
+			}
+		},
+		{
+			"name": "Create Appearance",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"rating\": 5,\n  \"episode_id\": 1,\n  \"guest_id\": 2\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/appearances",
+					"host": ["{{base_url}}"],
+					"path": ["appearances"]
+				}
+			}
+		},
+		{
+			"name": "Create Appearance Invalid Rating",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"rating\": 6,\n  \"episode_id\": 1,\n  \"guest_id\": 1\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/appearances",
+					"host": ["{{base_url}}"],
+					"path": ["appearances"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000"
+		}
+	]
+}
